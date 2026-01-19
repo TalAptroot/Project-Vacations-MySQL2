@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: vacations
+    ports:
+      - "3306:3306"
+    
+  frontend:
+    build: ./Frontend
+    container_name: vacations-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+      - db_data:/var/lib/mysql
+
+  backend:
+    build: ./Backend
+    container_name: vacations-backend
+    restart: always
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: password
+      DB_NAME: vacations
+    
+  frontend:
+    build: ./Frontend
+    container_name: vacations-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+      - ./Backend:/usr/src/app
+
+
+  frontend:
+    build: ./Frontend
+    container_name: vacations-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

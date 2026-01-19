@@ -1,0 +1,10 @@
+# dependencies
+**/node_modules
+**/.cache
+
+# env
+**/.env
+
+# build
+**/dist
+**/build
